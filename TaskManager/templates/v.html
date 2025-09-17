@@ -1,0 +1,138 @@
+<!-- <!DOCTYPE html> 
+<html lang="en">
+
+<head>
+    <title>State Selector</title>
+    <style>
+        /* Dropdown Menu Container */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown Menu Content */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        /* Dropdown Menu Links */
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        /* Show dropdown menu on hover */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+    </style>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <title>Rosie shah</title>
+    <meta charset='utf-8' />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.css' rel='stylesheet' />
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js'></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js'></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.js'></script>
+    <style>
+        /* Adjust the dimensions of the calendar */
+        #calendar {
+            width: 90%; /* Set the desired width */
+            max-width: 500px; /* Set a maximum width if needed */
+            margin: 0 auto; /* Center the calendar horizontally */
+        }
+    </style>
+    <script>
+        $(document).ready(function() {
+            // Dropdown menu ke andar ke links par click hone par
+            $('.dropdown-content a').click(function() {
+                // Dropdown menu ke button ka text change karein
+                $('.dropbtn').text($(this).text());
+                
+                // Input field ka value set karein
+                $('#match').val($(this).text());
+            });
+            
+            // FullCalendar ka code yahan rahega...
+            
+            $('#calendar').fullCalendar({
+                events: '/events',
+                dayClick: function(date, jsEvent, view) {
+                    // Increment present count
+                    var presentCount = parseInt(localStorage.getItem('presentCount')) || 0;
+                    presentCount++;
+                    localStorage.setItem('presentCount', presentCount);
+                    
+                    // Update UI to display present count
+                    $('#presentCount').text(presentCount);
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    
+                    <!-- <div class="dropdown"><button class="dropbtn">Select subject</button><div class="dropdown-content"><a href="/m?query=your_query_here">m</a><a href="#">hindi</a><a href="#">english</a><a href="#">geography</a><a href="#">history</a><a href="#">data science</a><a href="#">java</a></div></div> -->
+                    <div class="mb-3">
+                        <label for="match" class="form-label">Select subject</label>
+                        <div class="dropdown"><button class="dropbtn">Select subject</button><div class="dropdown-content"><a href="#">math</a><a href="#">hindi</a><a href="#">english</a><a href="#">geography</a><a href="#">history</a><a href="#">data science</a><a href="#">java</a></div></div>
+                        <input type="text" class="form-control" name="match" id="match">
+                      </div>
+                    <form class="d-flex" action="/sarch" method="GET"><input class="form-control me-2" type="sarch" placeholder="Sarch" aria-label="Sarch" name="query"><button class="btn btn-outline-success" type="submit">Search</button></form>
+
+    </ul>
+    </div>
+</div>
+</nav>
+
+    <!-- <div class="dropdown">
+        <button class="dropbtn">Select subject</button>
+        <div class="dropdown-content">
+            <a href="#">match</a>
+            <a href="#">hindi</a>
+            <a href="#">english</a>
+            <a href="#">geography</a>
+            <a href="#">history</a>
+            <a href="#">data science</a>
+            <a href="#">java</a>
+             Add more state options as needed -->
+        </div>
+    </div> 
+    <div id='calendar'></div>
+    <div class="container">    
+        <form action="/", method="POST">
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+        <h1>present</h1>
+        <div id="presentCount">0</div>
+        <br>
+        <h1>late</h1>
+        <div id="lateCount">0</div>
+        <br>
+    </div>
+</body>
+</html> -->

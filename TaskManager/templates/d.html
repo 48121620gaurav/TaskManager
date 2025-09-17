@@ -1,0 +1,66 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <title>Rosie shah</title>
+    <meta charset='utf-8' />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.css' rel='stylesheet' />
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js'></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js'></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.js'></script>
+    <style>
+        /* Adjust the dimensions of the calendar */
+        #calendar {
+            width: 90%; /* Set the desired width */
+            max-width: 500px; /* Set a maximum width if needed */
+            margin: 0 auto; /* Center the calendar horizontally */
+        }
+    </style>
+    <script>
+        $(document).ready(function() {
+            var clickedDates = []; // To store clicked dates
+            
+            $('#calendar').fullCalendar({
+                events: '/events',
+                dayClick: function(date, jsEvent, view) {
+                    // Check if date is already clicked
+                    if (!clickedDates.includes(date.format())) {
+                        // Increment present count
+                        var presentCount = parseInt(localStorage.getItem('presentCount')) || 0;
+                        presentCount++;
+                        localStorage.setItem('presentCount', presentCount);
+                        
+                        // Update UI to display present count
+                        $('#presentCount').text(presentCount);
+                        
+                        // Store clicked date
+                        clickedDates.push(date.format());
+                    }
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id='calendar'></div>
+    <div class="container">    
+        <form action="/", method="POST">
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+        <h1>present</h1>
+        <div id="presentCount">0</div>
+        <br>
+        <h1>late</h1>
+        <div id="lateCount">0</div>
+        <br>
+    </div>
+</body>
+</html>
